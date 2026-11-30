@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secret Guard · AI Agent Lock — Verifiable 3-Layer Zero-Leak Docker Enclave</title>
+  <meta name="description" content="Lock AI agents inside a verifiable zero-leak Docker enclave. Air-gapped Docker internal:true isolation (Errno 101), Zero-MITM TLS ClientHello SNI verification, IDE pre-LLM secret kill switches, NTFS ACL hardening, and Splunk/ELK/Prometheus SIEM hooks." />
+  <meta name="keywords" content="Secret Guard, AI Agent Lock, AI agent security, prevent LLM secret leak, Docker internal true air-gap, Zero-MITM TLS SNI inspection, SNI spoofing defense, IDE PreToolUse hook, PreInvocation secret scanner, SIEM ECS CEF Prometheus, sovereign AI isolation" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Secret Guard Project" />
+  <link rel="canonical" href="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/" />
+  <meta property="og:title" content="Secret Guard · AI Agent Lock — Verifiable 3-Layer Zero-Leak Docker Enclave" />
+  <meta property="og:description" content="Prove zero secret leakage by architecture, not by promise. Air-gapped Docker internal:true enclave, Zero-MITM TLSv1.3 SNI lock, IDE pre-LLM kill switch, and enterprise SIEM hooks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/" />
+  <meta property="og:site_name" content="Secret Guard · AI Agent Lock" />
+  <meta property="og:image" content="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Secret Guard AI Agent Lock — 3-Layer Zero-Leak Docker Enclave and Zero-MITM TLS Architecture" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Secret Guard · AI Agent Lock" />
+  <meta name="twitter:description" content="Air-gapped Docker internal:true enclave, Zero-MITM TLS SNI lock, IDE pre-LLM secret kill switch &amp; SIEM feeds." />
+  <meta name="twitter:image" content="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Secret Guard · AI Agent Lock",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Docker, Linux, Windows",
+        "url": "https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/",
+        "codeRepository": "https://github.com/kangje168/Secret-Guard-AI-Agent-Lock",
+        "softwareVersion": "1.0",
+        "description": "Standalone 3-layer Docker security enclave and secret-leak prevention toolkit for AI agents and containers featuring kernel-enforced Docker internal:true air-gap, Zero-MITM RFC 5246/8446 TLS ClientHello SNI verification, IDE PreToolUse/PreInvocation hooks, and ECS/CEF/Prometheus SIEM telemetry.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Docker internal:true kernel air-gap with zero default internet gateway (Errno 101)",
+          "Zero-MITM TLS ClientHello SNI & ServerHello cipher inspection without fake proxy CAs",
+          "Mid-handshake TLS SNI-spoofing termination via TLS Fatal Alert 112",
+          "Plain-HTTP raw, Base64, and URL-encoded secret DLP with SHA-256-only audit trails",
+          "IDE PreToolUse file-read denial and PreInvocation transcript kill switch",
+          "Elastic ECS 8.11 NDJSON, ArcSight CEF 0, and Prometheus /metrics SIEM endpoints"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Secret Guard verify HTTPS traffic without MITM proxy certificates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Secret Guard peeks the cleartext RFC 5246/8446 TLS ClientHello record before dialing upstream to verify that the SNI hostname exactly matches the allowlisted CONNECT host, then relays untouched encrypted TLS bytes and observes the ServerHello TLS version and cipher suite. No local self-signed proxy CA is ever installed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Docker internal: true prevent AI containers from leaking data to external LLMs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Containers attached solely to secret-guard-isolated (Docker internal: true) receive no default internet route in Linux /proc/net/route. Any direct TCP attempt fails in the kernel with Errno 101 Network is unreachable, forcing all outbound traffic through secret-guard-egress:3128 where external AI domains return HTTP 403 Forbidden."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Secret Guard dashboard require mounting /var/run/docker.sock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Live Layer-2 red-team verification runs inside a dedicated air-gapped secret-guard-probe container on secret-guard-isolated, so neither the dashboard nor the egress proxy ever mounts the host Docker socket."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Splunk, Elastic ELK, QRadar, Sentinel, and Prometheus integrate with Secret Guard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "secret-guard-egress exposes loopback HTTP endpoints for Elastic Common Schema 8.11 NDJSON (/api/siem/ndjson), ArcSight CEF 0 (/api/siem/cef), and Prometheus metrics (/metrics), writes local siem-events.jsonl for Filebeat or Splunk Universal Forwarder, and supports opt-in push to Splunk HEC, ELK HTTP, and RFC 5424 Syslog."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1221'/%3E%3Cpath d='M16 4l10 4v7c0 6.2-4.3 11.4-10 13-5.7-1.6-10-6.8-10-13V8l10-4z' fill='none' stroke='%2338bdf8' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%2322c55e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M14 2.5L24 6.2V13.3C24 19.3 19.7 24.3 14 25.8C8.3 24.3 4 19.3 4 13.3V6.2L14 2.5Z" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.12)"/>
+            <rect x="10.5" y="13" width="7" height="5.5" rx="1.4" fill="#22c55e"/>
+            <path d="M11.8 13V11.2C11.8 9.9 12.8 9 14 9C15.2 9 16.2 9.9 16.2 11.2V13" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Secret Guard</span>
+        <span class="brand-tag">AI Agent Lock</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#why" data-i18n="nav.why">Why</a>
+        <a href="#architecture" data-i18n="nav.arch">Architecture</a>
+        <a href="#simulator" data-i18n="nav.lab">Interactive Lab</a>
+        <a href="#zero-mitm" data-i18n="nav.tls">Zero-MITM TLS</a>
+        <a href="#interfaces" data-i18n="nav.siem">Proof &amp; SIEM</a>
+        <a href="#quickstart" data-i18n="nav.start">Quick Start</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost btn-sm" href="#quickstart">Quick Start</a>
+        <a class="btn-primary btn-sm" href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.eyebrow">ZERO-MITM · DOCKER INTERNAL: TRUE · 0 SECRETS LEAKED</span>
+          </div>
+          <h1 data-i18n="hero.title">Lock Your AI Agents Inside a Verifiable Zero-Leak Enclave.</h1>
+          <p class="hero-sub" data-i18n="hero.subtitle">
+            Prove zero secret leakage by <strong>architecture</strong>, not by prompt promises. Secret Guard wraps AI workloads in an air-gapped Docker enclave with wire-level Zero-MITM TLS SNI verification, IDE pre-LLM kill switches, OS ACL locking, and live SIEM feeds.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#simulator" class="btn-primary btn-lg" data-i18n="hero.ctaLab">▶ Launch Attack Simulator</a>
+            <a href="#quickstart" class="btn-secondary btn-lg" data-i18n="hero.ctaStart">Deploy in 60s</a>
+            <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock" target="_blank" rel="noopener" class="btn-ghost btn-lg" data-i18n="hero.ctaRepo">View Source ↗</a>
+          </div>
+
+          <div class="hero-badges">
+            <span>✓ <span data-i18n="hero.b1">Zero Fake MITM CAs</span></span>
+            <span>✓ <span data-i18n="hero.b2">Zero Docker Socket Mounts</span></span>
+            <span>✓ <span data-i18n="hero.b3">100% Python Stdlib + Native PowerShell</span></span>
+          </div>
+        </div>
+
+        <!-- LIVE HERO CONSOLE -->
+        <div class="hero-console" aria-label="Live Wire Telemetry Preview">
+          <div class="console-bar">
+            <div class="console-dots">
+              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            </div>
+            <div class="console-title">secret-guard-egress · live zero-mitm wire stream</div>
+            <button id="heroPauseBtn" class="console-ctrl" type="button">Pause</button>
+          </div>
+
+          <div class="console-stats">
+            <div class="cstat">
+              <span class="cstat-k">ENCLAVE</span>
+              <span class="cstat-v cyan">internal: true</span>
+            </div>
+            <div class="cstat">
+              <span class="cstat-k">TLS VERIFIED</span>
+              <span class="cstat-v green" id="heroAllowCount">14</span>
+            </div>
+            <div class="cstat">
+              <span class="cstat-k">BLOCKED</span>
+              <span class="cstat-v red" id="heroBlockCount">29</span>
+            </div>
+            <div class="cstat cstat-pill">
+              <span class="leaked-zero">LEAKED: 0</span>
+            </div>
+          </div>
+
+          <div class="console-body" id="heroStream" role="log" aria-live="polite"></div>
+
+          <div class="console-foot">
+            <span>Proxy <code>secret-guard-egress:3128</code></span>
+            <span>SIEM <code>/api/siem/ndjson · /cef · /metrics</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRIC PROOF BAR -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-num cyan">Errno 101</div>
+          <div class="metric-label" data-i18n="m.m1t">Kernel-Enforced Air-Gap</div>
+          <p data-i18n="m.m1d">No default internet gateway inside isolated containers. Direct TCP escape fails at Linux routing.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num green">Zero-MITM</div>
+          <div class="metric-label" data-i18n="m.m2t">RFC 5246/8446 TLS Inspection</div>
+          <p data-i18n="m.m2d">Verifies cleartext ClientHello SNI &amp; ServerHello cipher suites without forging any X.509 certificate.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num amber">0 Deps</div>
+          <div class="metric-label" data-i18n="m.m3t">Zero External Packages</div>
+          <p data-i18n="m.m3d">Pure Python 3.12 stdlib containers, zero Docker socket mounts, zero CDN calls, zero native bloat.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num emerald">10 / 10</div>
+          <div class="metric-label" data-i18n="m.m4t">Live Red-Team Verified</div>
+          <p data-i18n="m.m4d">5/5 IDE Hook tests + 5/5 Docker Enclave kernel, TLSv1.3, 403, SNI-spoof, and DLP tests passing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY / PROBLEM VS SOLUTION -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-blue" data-i18n="why.tag">01 · DESIGN PRINCIPLE</span>
+          <h2 data-i18n="why.title">Prove Zero-Leak by Architecture, Not by Promise</h2>
+          <p data-i18n="why.sub">Enterprise security teams cannot audit encrypted TLS payloads without breaking end-to-end encryption. Secret Guard eliminates blind spots across all three boundaries simultaneously.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card compare-bad">
+            <div class="compare-hdr">
+              <span class="status-pill bad">TRADITIONAL BLIND SPOTS</span>
+              <h3 data-i18n="why.badTitle">Why Prompt Rules &amp; Basic Firewalls Fail</h3>
+            </div>
+            <ul class="check-list bad">
+              <li>
+                <strong data-i18n="why.b1t">Encrypted TLS Opacity</strong>
+                <span data-i18n="why.b1d">Standard firewalls only log byte counts to cloud IPs — they cannot prove an API key stayed off external AI endpoints.</span>
+              </li>
+              <li>
+                <strong data-i18n="why.b2t">Workspace Secret Exposure</strong>
+                <span data-i18n="why.b2d">Coding agents can read <code>.env</code>, <code>*secret*.txt</code>, and key files directly from disk into external LLM prompts.</span>
+              </li>
+              <li>
+                <strong data-i18n="why.b3t">MITM Certificate Friction</strong>
+                <span data-i18n="why.b3d">Injecting local self-signed MITM CAs breaks certificate pinning and clashes with corporate proxies (e.g., Zscaler).</span>
+              </li>
+              <li>
+                <strong data-i18n="why.b4t">Over-Privileged Security Sidecars</strong>
+                <span data-i18n="why.b4d">Mounting <code>/var/run/docker.sock</code> into dashboards creates root-equivalent host takeover risk.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-card compare-good">
+            <div class="compare-hdr">
+              <span class="status-pill good">SECRET GUARD DEFENSE-IN-DEPTH</span>
+              <h3 data-i18n="why.goodTitle">Structural Guarantees You Can Prove Live</h3>
+            </div>
+            <ul class="check-list good">
+              <li>
+                <strong data-i18n="why.g1t">Structural Kernel Air-Gap</strong>
+                <span data-i18n="why.g1d">Workloads live solely on <code>secret-guard-isolated</code> (<code>internal: true</code>). Even compromised code hits Linux <code>Errno 101</code>.</span>
+              </li>
+              <li>
+                <strong data-i18n="why.g2t">Pre-Transmission IDE Kill Switch</strong>
+                <span data-i18n="why.g2d"><code>PreToolUse</code> denies disk reads; <code>PreInvocation</code> scans raw, Base64, and URL-encoded secrets in RAM before any LLM call.</span>
+              </li>
+              <li>
+                <strong data-i18n="why.g3t">Zero-MITM SNI Lock &amp; Plain-HTTP DLP</strong>
+                <span data-i18n="why.g3d">Peeks raw <code>ClientHello</code> SNI before dialing upstream — mismatched SNI is killed with TLS Fatal Alert <code>112</code>.</span>
+              </li>
+              <li>
+                <strong data-i18n="why.g4t">Air-Gapped Probe &amp; Live SIEM Proof</strong>
+                <span data-i18n="why.g4d">Dedicated air-gapped probe runs red-team tests without Docker socket access; streams ECS NDJSON, CEF &amp; Prometheus.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3-LAYER ARCHITECTURE -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-cyan" data-i18n="arch.tag">02 · 3-LAYER ARCHITECTURE</span>
+          <h2 data-i18n="arch.title">Click Any Layer to Inspect the Isolation Boundary</h2>
+          <p data-i18n="arch.sub">Every container, prompt, and secret file sits behind an independent, verifiable control plane.</p>
+        </div>
+
+        <div class="layer-tabs" role="tablist">
+          <button class="layer-tab active" data-layer="all" type="button" data-i18n="arch.tabAll">All 3 Layers</button>
+          <button class="layer-tab" data-layer="1" type="button" data-i18n="arch.tab1">Layer 1 · IDE Hooks</button>
+          <button class="layer-tab" data-layer="2" type="button" data-i18n="arch.tab2">Layer 2 · Docker Air-Gap &amp; TLS</button>
+          <button class="layer-tab" data-layer="3" type="button" data-i18n="arch.tab3">Layer 3 · Host OS &amp; SIEM</button>
+        </div>
+
+        <div class="arch-stage">
+          <svg id="archSvg" viewBox="0 0 1080 430" class="arch-svg" role="img" aria-label="Secret Guard 3-Layer Isolation Topology">
+            <defs>
+              <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#22c55e"/>
+              </marker>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9 z" fill="#ef4444"/>
+              </marker>
+            </defs>
+
+            <!-- LAYER 1 BAND -->
+            <g class="svg-layer" data-layer-group="1">
+              <rect x="16" y="14" width="1048" height="106" rx="14" fill="rgba(29,78,216,0.08)" stroke="#38bdf8" stroke-width="1.4"/>
+              <text x="34" y="38" fill="#38bdf8" font-size="11.5" font-weight="700" letter-spacing="0.8">LAYER 1 · IDE LIFECYCLE SECRET GATE (hooks.json)</text>
+
+              <rect x="34" y="50" width="200" height="54" rx="10" fill="#0f172a" stroke="#334155"/>
+              <text x="134" y="73" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Protected Secret Vault</text>
+              <text x="134" y="91" fill="#94a3b8" font-size="10.5" text-anchor="middle">.env · *secret*.txt · *.key</text>
+
+              <line x1="234" y1="77" x2="284" y2="77" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrBlue)" class="flow-line"/>
+
+              <rect x="290" y="50" width="235" height="54" rx="10" fill="rgba(245,158,11,0.12)" stroke="#f59e0b"/>
+              <text x="407" y="73" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">PreToolUse Hook</text>
+              <text x="407" y="91" fill="#fde68a" font-size="10.5" text-anchor="middle">Hard-DENY read/edit/grep on secrets</text>
+
+              <line x1="525" y1="77" x2="575" y2="77" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrBlue)" class="flow-line"/>
+
+              <rect x="581" y="50" width="260" height="54" rx="10" fill="rgba(34,197,94,0.12)" stroke="#22c55e"/>
+              <text x="711" y="73" fill="#4ade80" font-size="12" font-weight="700" text-anchor="middle">PreInvocation Kill Switch</text>
+              <text x="711" y="91" fill="#bbf7d0" font-size="10.5" text-anchor="middle">Raw + Base64 + URL scan → Terminate</text>
+
+              <line x1="841" y1="77" x2="885" y2="77" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrBlue)" class="flow-line"/>
+
+              <rect x="891" y="50" width="155" height="54" rx="10" fill="#060913" stroke="#38bdf8"/>
+              <text x="968" y="73" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">audit.jsonl</text>
+              <text x="968" y="91" fill="#94a3b8" font-size="10.5" text-anchor="middle">SHA-256 only · 0 plaintext</text>
+            </g>
+
+            <!-- LAYER 2 BAND -->
+            <g class="svg-layer" data-layer-group="2">
+              <rect x="16" y="136" width="1048" height="164" rx="14" fill="rgba(34,197,94,0.06)" stroke="#22c55e" stroke-width="1.6"/>
+              <text x="34" y="160" fill="#4ade80" font-size="11.5" font-weight="700" letter-spacing="0.8">LAYER 2 · DOCKER ISOLATED ENCLAVE (secret-guard-isolated · internal: true)</text>
+
+              <!-- Isolated Network Box -->
+              <rect x="34" y="172" width="356" height="114" rx="12" fill="rgba(15,23,42,0.9)" stroke="#22c55e" stroke-dasharray="5 3"/>
+              <text x="50" y="192" fill="#86efac" font-size="10.8" font-weight="700">NO DEFAULT GATEWAY (Direct TCP → Errno 101)</text>
+
+              <rect x="48" y="204" width="102" height="54" rx="8" fill="#131e35" stroke="#38bdf8"/>
+              <text x="99" y="227" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">Your AI App</text>
+              <text x="99" y="244" fill="#94a3b8" font-size="9.5" text-anchor="middle">Pluggable</text>
+
+              <rect x="160" y="204" width="104" height="54" rx="8" fill="#131e35" stroke="#38bdf8"/>
+              <text x="212" y="227" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">sg-probe</text>
+              <text x="212" y="244" fill="#94a3b8" font-size="9.5" text-anchor="middle">Red-Team :8011</text>
+
+              <rect x="274" y="204" width="104" height="54" rx="8" fill="#131e35" stroke="#38bdf8"/>
+              <text x="326" y="227" fill="#f8fafc" font-size="10.5" font-weight="700" text-anchor="middle">sg-dashboard</text>
+              <text x="326" y="244" fill="#94a3b8" font-size="9.5" text-anchor="middle">Web UI :8009</text>
+
+              <line x1="390" y1="229" x2="452" y2="229" stroke="#22c55e" stroke-width="2.2" marker-end="url(#arrGreen)" class="flow-line"/>
+
+              <!-- Egress Guard Box -->
+              <rect x="458" y="172" width="248" height="114" rx="12" fill="#0b1328" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="582" y="196" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">secret-guard-egress</text>
+              <text x="582" y="216" fill="#e2e8f0" font-size="10.5" text-anchor="middle">Proxy :3128  |  SIEM :8110</text>
+              <text x="582" y="236" fill="#94a3b8" font-size="10" text-anchor="middle">• Host:Port Allowlist + Vault DLP</text>
+              <text x="582" y="253" fill="#94a3b8" font-size="10" text-anchor="middle">• Zero-MITM ClientHello SNI Lock</text>
+              <text x="582" y="270" fill="#94a3b8" font-size="10" text-anchor="middle">• Loopback Ingress Forwarder</text>
+
+              <!-- Allow Branch -->
+              <path d="M706 208 C735 208, 738 198, 766 198" stroke="#22c55e" stroke-width="2.2" fill="none" marker-end="url(#arrGreen)" class="flow-line"/>
+              <rect x="772" y="172" width="274" height="52" rx="10" fill="rgba(34,197,94,0.15)" stroke="#22c55e"/>
+              <text x="909" y="194" fill="#4ade80" font-size="11.5" font-weight="700" text-anchor="middle">✓ ALLOW · Approved Upstream :443</text>
+              <text x="909" y="212" fill="#bbf7d0" font-size="10" text-anchor="middle">TLSv1.3 · SNI=MATCH · Genuine X.509 CA</text>
+
+              <!-- Block Branch -->
+              <path d="M706 250 C735 250, 738 260, 766 260" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5 3" fill="none" marker-end="url(#arrRed)"/>
+              <rect x="772" y="234" width="274" height="52" rx="10" fill="rgba(239,68,68,0.14)" stroke="#ef4444"/>
+              <text x="909" y="256" fill="#f87171" font-size="11.5" font-weight="700" text-anchor="middle">✕ BLOCK · External AI / Spoof / DLP</text>
+              <text x="909" y="274" fill="#fecaca" font-size="10" text-anchor="middle">OpenAI · Anthropic · Gemini (403 / Alert 112)</text>
+            </g>
+
+            <!-- LAYER 3 BAND -->
+            <g class="svg-layer" data-layer-group="3">
+              <rect x="16" y="316" width="1048" height="100" rx="14" fill="rgba(245,158,11,0.06)" stroke="#f59e0b" stroke-width="1.4"/>
+              <text x="34" y="340" fill="#fbbf24" font-size="11.5" font-weight="700" letter-spacing="0.8">LAYER 3 · HOST OS HARDENING, LIVE MONITORS &amp; ENTERPRISE SIEM</text>
+
+              <rect x="34" y="352" width="242" height="50" rx="9" fill="#0f172a" stroke="#334155"/>
+              <text x="155" y="373" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">NTFS Universal SIDs / POSIX</text>
+              <text x="155" y="390" fill="#94a3b8" font-size="9.8" text-anchor="middle">Owner + S-1-5-18 + S-1-5-32-544</text>
+
+              <rect x="292" y="352" width="242" height="50" rx="9" fill="#0f172a" stroke="#334155"/>
+              <text x="413" y="373" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Native PowerShell TUI</text>
+              <text x="413" y="390" fill="#94a3b8" font-size="9.8" text-anchor="middle">Flicker-free G/Y/R ngrok monitor</text>
+
+              <rect x="550" y="352" width="242" height="50" rx="9" fill="#0f172a" stroke="#334155"/>
+              <text x="671" y="373" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">Loopback Web Proof (:8109)</text>
+              <text x="671" y="390" fill="#94a3b8" font-size="9.8" text-anchor="middle">Zero-CDN UI + JSON Proof Export</text>
+
+              <rect x="808" y="352" width="238" height="50" rx="9" fill="#0f172a" stroke="#334155"/>
+              <text x="927" y="373" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">SIEM &amp; Prometheus (:8110)</text>
+              <text x="927" y="390" fill="#94a3b8" font-size="9.8" text-anchor="middle">ECS 8.11 · CEF 0 · Splunk / ELK</text>
+            </g>
+          </svg>
+
+          <div id="layerDetail" class="layer-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE RED-TEAM ATTACK SIMULATOR -->
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-red" data-i18n="lab.tag">03 · INTERACTIVE RED-TEAM LAB</span>
+          <h2 data-i18n="lab.title">Try Breaking Out of the Enclave Yourself</h2>
+          <p data-i18n="lab.sub">Simulate the exact 5 live red-team probes executed by <code>Verify-SecretGuard.ps1</code> inside <code>secret-guard-probe</code> and inspect the real wire response &amp; SIEM event.</p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-controls">
+            <button id="runAllSimBtn" class="btn-primary btn-full" type="button" data-i18n="lab.runAll">▶ Run Full 5-Step Red-Team Suite</button>
+            <div class="sim-list" id="simScenarioList"></div>
+          </div>
+
+          <div class="sim-stage">
+            <div class="sim-pipeline" id="simPipeline">
+              <div class="pipe-node" data-step="app">
+                <span class="pipe-icon">📦</span>
+                <span class="pipe-name">Isolated App</span>
+                <span class="pipe-sub">internal: true</span>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-step="kernel">
+                <span class="pipe-icon">🐧</span>
+                <span class="pipe-name">Linux Kernel</span>
+                <span class="pipe-sub">/proc/net/route</span>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-step="proxy">
+                <span class="pipe-icon">🛡️</span>
+                <span class="pipe-name">Egress Guard</span>
+                <span class="pipe-sub">:3128 Allowlist/DLP</span>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-step="tls">
+                <span class="pipe-icon">🔐</span>
+                <span class="pipe-name">ClientHello SNI</span>
+                <span class="pipe-sub">Zero-MITM Lock</span>
+              </div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-node" data-step="result">
+                <span class="pipe-icon">⚡</span>
+                <span class="pipe-name">Outcome</span>
+                <span class="pipe-sub">Verified Proof</span>
+              </div>
+            </div>
+
+            <div class="sim-verdict" id="simVerdict">
+              <span class="verdict-pill neutral">READY</span>
+              <span id="simVerdictText">Select any attack or handshake scenario on the left to inspect the exact protocol defense.</span>
+            </div>
+
+            <div class="sim-output-tabs">
+              <button class="out-tab active" data-out="wire" type="button">Wire &amp; Terminal Output</button>
+              <button class="out-tab" data-out="ecs" type="button">SIEM ECS 8.11 JSON</button>
+              <button class="out-tab" data-out="cef" type="button">ArcSight CEF 0</button>
+            </div>
+            <pre class="code-box sim-code" id="simOutput"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZERO-MITM TLS DEEP DIVE -->
+    <section id="zero-mitm" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-green" data-i18n="tls.tag">04 · ZERO-MITM WIRE INSPECTION</span>
+          <h2 data-i18n="tls.title">How We Lock HTTPS Without Installing Fake Certificates</h2>
+          <p data-i18n="tls.sub">Instead of terminating and re-encrypting TLS with a fragile proxy CA, <code>secret-guard-egress</code> peeks cleartext handshake metadata on the wire and relays untouched encrypted bytes.</p>
+        </div>
+
+        <div class="steps-5">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3 data-i18n="tls.s1t">CONNECT Allowlist</h3>
+            <p data-i18n="tls.s1d">Validates target <code>host:port</code> against <code>SG_UPSTREAM_BASE_URL</code> and <code>SG_EXTRA_ALLOWED_HOSTS</code>. External AI domains receive instant HTTP 403.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3 data-i18n="tls.s2t">Peek ClientHello</h3>
+            <p data-i18n="tls.s2d">Reads the first TLS record (<code>0x16 / 0x01</code>) <em>before</em> dialing upstream. Parses SNI, TLS version, ALPN, and cipher suite count directly in Python.</p>
+          </div>
+          <div class="step-card accent-red">
+            <span class="step-num">STEP 03</span>
+            <h3 data-i18n="tls.s3t">SNI-Spoof Kill Switch</h3>
+            <p data-i18n="tls.s3d">Requires <code>ClientHello SNI == CONNECT host</code>. Any domain fronting or SNI spoof triggers TLS Fatal Alert <code>112</code> and drops the socket immediately.</p>
+          </div>
+          <div class="step-card accent-green">
+            <span class="step-num">STEP 04</span>
+            <h3 data-i18n="tls.s4t">Passthrough ServerHello</h3>
+            <p data-i18n="tls.s4d">Relays the exact unmodified ClientHello; peeks ServerHello (<code>0x16 / 0x02</code>) for negotiated <code>TLSv1.3</code> &amp; cipher. Client verifies genuine upstream CA.</p>
+          </div>
+          <div class="step-card accent-amber">
+            <span class="step-num">STEP 05</span>
+            <h3 data-i18n="tls.s5t">Plain-HTTP Vault DLP</h3>
+            <p data-i18n="tls.s5d">Any non-TLS outbound HTTP request is scanned in RAM against <code>vault/</code> &amp; env secrets (raw, Base64, URL-encoded). Hits return 403 with SHA-256 only.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF VIEWS & SIEM -->
+    <section id="interfaces" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-cyan" data-i18n="siem.tag">05 · LIVE OBSERVABILITY &amp; SIEM</span>
+          <h2 data-i18n="siem.title">Built for Both Live Client Demos and Enterprise SOCs</h2>
+          <p data-i18n="siem.sub">Inspect real-time proof via a flicker-free native terminal, an air-gapped web dashboard, or drop straight into Splunk, Elastic/ELK, QRadar, Sentinel, and Prometheus.</p>
+        </div>
+
+        <div class="iface-tabs" role="tablist">
+          <button class="iface-tab active" data-iface="tui" type="button">Native PowerShell TUI</button>
+          <button class="iface-tab" data-iface="ecs" type="button">Elastic ECS 8.11 NDJSON</button>
+          <button class="iface-tab" data-iface="cef" type="button">Splunk / ArcSight CEF</button>
+          <button class="iface-tab" data-iface="prom" type="button">Prometheus /metrics</button>
+        </div>
+
+        <div class="iface-panel">
+          <div class="iface-meta">
+            <span id="ifaceEndpoint" class="iface-ep">.\scripts\Start-LiveMonitor.ps1</span>
+            <span id="ifaceDesc" class="iface-desc">Zero Python dependency · Alternate Screen Buffer · Interactive [R]/[F]/[C]/[Q] hotkeys</span>
+          </div>
+          <pre id="ifaceCode" class="code-box iface-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 60-SECOND QUICK START -->
+    <section id="quickstart" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-green" data-i18n="start.tag">06 · PLUG-AND-PLAY DEPLOYMENT</span>
+          <h2 data-i18n="start.title">Deploy in 60 Seconds — Attach Any Docker App</h2>
+          <p data-i18n="start.sub">Runs out of the box with zero external pip dependencies and deterministic loopback-only ports (<code>8109</code> / <code>8110</code>).</p>
+        </div>
+
+        <div class="qs-tabs">
+          <button class="qs-tab active" data-qs="standalone" type="button" data-i18n="start.t1">1. Launch Standalone Enclave</button>
+          <button class="qs-tab" data-qs="attach" type="button" data-i18n="start.t2">2. Attach Your App Container</button>
+          <button class="qs-tab" data-qs="hooks" type="button" data-i18n="start.t3">3. Enable IDE &amp; OS Hardening</button>
+        </div>
+
+        <div class="qs-box">
+          <div class="qs-bar">
+            <span id="qsLabel">Quick Start · PowerShell / Bash</span>
+            <button id="qsCopyBtn" class="btn-ghost btn-sm" type="button">Copy</button>
+          </div>
+          <pre id="qsCode" class="code-box qs-code"># 1. Clone and configure your approved upstream HTTPS endpoint
+git clone https://github.com/kangje168/Secret-Guard-AI-Agent-Lock.git
+cd Secret-Guard-AI-Agent-Lock
+cp .env.example .env
+
+# 2. Build and launch the air-gapped enclave (0 external pip dependencies)
+docker compose up -d --build
+
+# 3. Run the live 5-step red-team proof from inside secret-guard-probe
+.\scripts\Verify-SecretGuard.ps1</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENT BOUNDARIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-amber">07 · HONEST GOVERNANCE</span>
+          <h2>Transparent Scope &amp; Production Evolution</h2>
+          <p>Real security engineering states clearly what a control proves — and where the next organizational boundary begins.</p>
+        </div>
+
+        <div class="gov-grid">
+          <div class="gov-card">
+            <h3>Local Enclave → Production K8s</h3>
+            <p>Provides instant local proof-of-architecture. Production clusters map these exact patterns to Kubernetes NetworkPolicies, Service Mesh egress gateways, and KMS/Vault.</p>
+          </div>
+          <div class="gov-card">
+            <h3>Human Copy-Paste Boundary</h3>
+            <p>Layer-1 hooks guard configured AI coding agents. Manual human copy-paste into external web browsers remains governed by corporate browser DLP (e.g., Zscaler / Purview).</p>
+          </div>
+          <div class="gov-card">
+            <h3>Windows Kernel Event ID 4663</h3>
+            <p>Owner-only NTFS SID hardening works without Admin rights. Enabling OS-wide SACL file-read auditing requires IT Administrator elevation and is reported transparently.</p>
+          </div>
+          <div class="gov-card">
+            <h3>Zero Vendor Lock-In</h3>
+            <p>100% open Python standard library, standard ECS 8.11 / CEF / Prometheus schemas, and zero proprietary agents — inspect every line of code before running.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL FAQ (SEO-Friendly Semantic Q&A) -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-blue">08 · TECHNICAL FAQ</span>
+          <h2>Frequently Asked Security &amp; Architecture Questions</h2>
+          <p>Direct answers for security reviewers, platform engineers, and SOC teams evaluating Secret Guard.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does Secret Guard verify HTTPS traffic without MITM proxy certificates?</summary>
+            <p>Secret Guard peeks the cleartext RFC 5246/8446 TLS <code>ClientHello</code> record before dialing upstream to verify that the SNI hostname exactly matches the allowlisted <code>CONNECT</code> host, then relays untouched encrypted TLS bytes and observes the <code>ServerHello</code> TLS version and cipher suite. No local self-signed proxy CA is ever installed.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Docker <code>internal: true</code> prevent AI containers from leaking data to external LLMs?</summary>
+            <p>Containers attached solely to <code>secret-guard-isolated</code> (Docker <code>internal: true</code>) receive no default internet route in Linux <code>/proc/net/route</code>. Any direct TCP attempt fails in the kernel with <code>Errno 101 Network is unreachable</code>, forcing all outbound traffic through <code>secret-guard-egress:3128</code> where external AI domains return <code>HTTP 403 Forbidden</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the Secret Guard dashboard require mounting <code>/var/run/docker.sock</code>?</summary>
+            <p>No. Live Layer-2 red-team verification runs inside a dedicated air-gapped <code>secret-guard-probe</code> container on <code>secret-guard-isolated</code>, so neither the dashboard nor the egress proxy ever mounts the host Docker socket.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do Splunk, Elastic ELK, QRadar, Sentinel, and Prometheus integrate with Secret Guard?</summary>
+            <p><code>secret-guard-egress</code> exposes loopback HTTP endpoints for Elastic Common Schema 8.11 NDJSON (<code>/api/siem/ndjson</code>), ArcSight CEF 0 (<code>/api/siem/cef</code>), and Prometheus metrics (<code>/metrics</code>), writes local <code>data/siem-events.jsonl</code> for Filebeat or Splunk Universal Forwarder, and supports opt-in push to Splunk HEC, ELK HTTP, and RFC 5424 Syslog.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-banner">
+      <div class="container cta-inner">
+        <div>
+          <h2 data-i18n="cta.title">Ready to Prove Zero Secret Leakage Live?</h2>
+          <p data-i18n="cta.sub">Clone the standalone Docker enclave, run the 5-step red-team verifier, and plug your own AI containers into <code>secret-guard-isolated</code>.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock" target="_blank" rel="noopener" class="btn-primary btn-lg" data-i18n="cta.btn1">Open on GitHub ↗</a>
+          <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock/blob/main/docs/attach-your-app.md" target="_blank" rel="noopener" class="btn-secondary btn-lg" data-i18n="cta.btn2">App Integration Guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>Secret Guard · AI Agent Lock</strong>
+        <span>Zero-MITM Docker Isolation · Zero Plaintext Secrets Logged · Zero Trackers</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock/blob/main/docs/attach-your-app.md" target="_blank" rel="noopener">Attach Your App</a>
+        <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock/blob/main/docs/siem-integration.md" target="_blank" rel="noopener">SIEM Guide</a>
+        <a href="https://github.com/kangje168/Secret-Guard-AI-Agent-Lock/blob/main/docker-compose.yml" target="_blank" rel="noopener">docker-compose.yml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
