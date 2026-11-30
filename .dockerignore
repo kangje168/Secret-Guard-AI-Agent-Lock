@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+data/
+vault/
+tests/
+docs/
+examples/
+scripts/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.md
+*.cmd

@@ -1,0 +1,1 @@
+"""Secret Guard standalone package."""

@@ -1,0 +1,25 @@
+# Secrets & local runtime state
+.env
+.env.*
+!.env.example
+*secret*.txt
+*api_key*.txt
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Runtime audit logs & dynamic registry
+data/*.jsonl
+data/protected_files.json
+data/os_audit_snapshot.json
+vault/*
+!vault/.gitkeep
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+Thumbs.db

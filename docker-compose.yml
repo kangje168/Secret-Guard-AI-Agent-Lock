@@ -1,0 +1,96 @@
+services:
+  # ===========================================================================
+  # 1. Dual-Homed Zero-MITM Egress Allowlist, TLS SNI Inspector & SIEM Guard
+  #    Bridges `secret-guard-isolated` (internal: true) <-> `secret-guard-egress`.
+  #    All host bindings are strictly loopback-only (127.0.0.1).
+  # ===========================================================================
+  secret-guard-egress:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.egress
+    container_name: secret-guard-egress
+    restart: unless-stopped
+    environment:
+      SG_UPSTREAM_BASE_URL: ${SG_UPSTREAM_BASE_URL:-https://example.com}
+      SG_EXTRA_ALLOWED_HOSTS: ${SG_EXTRA_ALLOWED_HOSTS:-}
+      SG_EXTRA_BLOCKED_AI_DOMAINS: ${SG_EXTRA_BLOCKED_AI_DOMAINS:-}
+      SG_PROXY_PORT: "3128"
+      SG_API_PORT: "8010"
+      SG_AUDIT_LOG: /data/egress_audit.jsonl
+      SG_SIEM_ECS_LOG: /data/siem-events.jsonl
+      SG_SECRET_VAULT_DIR: /vault
+      SG_INGRESS_FORWARDS: ${SG_INGRESS_FORWARDS:-8109:secret-guard-dashboard:8009}
+      SG_CORS_ORIGIN: http://127.0.0.1:${SG_DASHBOARD_PORT:-8109}
+      SIEM_SPLUNK_HEC_URL: ${SIEM_SPLUNK_HEC_URL:-}
+      SIEM_SPLUNK_HEC_TOKEN: ${SIEM_SPLUNK_HEC_TOKEN:-}
+      SIEM_SPLUNK_INDEX: ${SIEM_SPLUNK_INDEX:-secret_guard}
+      SIEM_ELK_URL: ${SIEM_ELK_URL:-}
+      SIEM_ELK_API_KEY: ${SIEM_ELK_API_KEY:-}
+      SIEM_SYSLOG_HOST: ${SIEM_SYSLOG_HOST:-}
+      SIEM_SYSLOG_PORT: ${SIEM_SYSLOG_PORT:-514}
+      SIEM_SYSLOG_FORMAT: ${SIEM_SYSLOG_FORMAT:-cef}
+    ports:
+      - "127.0.0.1:${SG_EGRESS_AUDIT_PORT:-8110}:8010"
+      - "127.0.0.1:${SG_DASHBOARD_PORT:-8109}:8109"
+    volumes:
+      - ./data:/data
+      - ./vault:/vault:ro
+    networks:
+      - secret-guard-isolated
+      - secret-guard-egress
+
+  # ===========================================================================
+  # 2. Air-Gapped Enclave Probe (internal: true ONLY — Zero Internet Route)
+  #    Verifies kernel Errno 101, TLSv1.3 SNI match, OpenAI/Anthropic 403,
+  #    TLS SNI-spoofing drop, and HTTP Secret DLP without Docker socket access.
+  # ===========================================================================
+  secret-guard-probe:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.probe
+    container_name: secret-guard-probe
+    restart: unless-stopped
+    depends_on:
+      - secret-guard-egress
+    environment:
+      SG_UPSTREAM_BASE_URL: ${SG_UPSTREAM_BASE_URL:-https://example.com}
+      SG_PROXY_HOST: secret-guard-egress
+      SG_PROXY_PORT: "3128"
+      SG_PROBE_PORT: "8011"
+    networks:
+      - secret-guard-isolated
+
+  # ===========================================================================
+  # 3. Air-Gapped Unified 3-Layer Visual Proof Dashboard (internal: true ONLY)
+  #    Exposed strictly via loopback TCP ingress forward (127.0.0.1:8109).
+  # ===========================================================================
+  secret-guard-dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    container_name: secret-guard-dashboard
+    restart: unless-stopped
+    depends_on:
+      - secret-guard-egress
+      - secret-guard-probe
+    environment:
+      SG_DASHBOARD_HOST: "0.0.0.0"
+      SG_DASHBOARD_PORT: "8009"
+      SG_DATA_DIR: /data
+      SG_SECRET_VAULT_DIR: /vault
+      SG_EGRESS_API_URL: http://secret-guard-egress:8010/api/egress
+      SG_PROBE_API_URL: http://secret-guard-probe:8011/run-redteam
+    volumes:
+      - ./data:/data
+      - ./vault:/vault:ro
+    networks:
+      - secret-guard-isolated
+
+networks:
+  secret-guard-isolated:
+    name: secret-guard-isolated
+    driver: bridge
+    internal: true
+  secret-guard-egress:
+    name: secret-guard-egress
+    driver: bridge

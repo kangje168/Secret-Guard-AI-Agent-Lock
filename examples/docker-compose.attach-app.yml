@@ -1,0 +1,25 @@
+# Example: Attach ANY external AI application container to the running Secret Guard enclave.
+#
+# Prerequisites:
+#   1. Start Secret Guard once in `Secret-Guard/`: `docker compose up -d --build`
+#   2. Add your approved AI upstream to `Secret-Guard/.env` (`SG_UPSTREAM_BASE_URL` / `SG_EXTRA_ALLOWED_HOSTS`).
+#   3. If your app needs host loopback access (e.g. 127.0.0.1:8080), add `8080:my-ai-service:8080`
+#      to `SG_INGRESS_FORWARDS` and publish `127.0.0.1:8080:8080` on `secret-guard-egress`.
+
+services:
+  my-ai-service:
+    image: python:3.12-slim
+    container_name: my-ai-service
+    command: ["sleep", "infinity"]
+    environment:
+      HTTP_PROXY: http://secret-guard-egress:3128
+      HTTPS_PROXY: http://secret-guard-egress:3128
+      NO_PROXY: localhost,127.0.0.1,secret-guard-egress
+    # Attached ONLY to the air-gapped network -> direct internet TCP returns Linux Errno 101.
+    networks:
+      - secret-guard-isolated
+
+networks:
+  secret-guard-isolated:
+    external: true
+    name: secret-guard-isolated

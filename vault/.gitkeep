@@ -1,0 +1,3 @@
+# Optional read-only secret vault mount for Layer-2 HTTP Secret DLP fingerprinting.
+# Place local .env or secret .txt files here only if you want secret-guard-egress
+# to fingerprint them in RAM (git-ignored).

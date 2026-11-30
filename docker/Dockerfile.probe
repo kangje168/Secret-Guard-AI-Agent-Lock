@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+WORKDIR /app
+COPY src/__init__.py /app/src/__init__.py
+COPY src/terminal_proof.py /app/src/terminal_proof.py
+COPY src/probe_server.py /app/src/probe_server.py
+
+EXPOSE 8011
+
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8011/healthz', timeout=2)" || exit 1
+
+CMD ["python", "-m", "src.probe_server"]
