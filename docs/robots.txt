@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/sitemap.xml

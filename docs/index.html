@@ -4,10 +4,91 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Secret Guard · AI Agent Lock — Verifiable 3-Layer Zero-Leak Docker Enclave</title>
-  <meta name="description" content="Prove zero secret leakage by architecture, not by promise. Standalone Docker internal:true air-gap, Zero-MITM TLS SNI lock, IDE pre-LLM kill switch, and enterprise SIEM hooks." />
-  <meta property="og:title" content="Secret Guard · AI Agent Lock" />
-  <meta property="og:description" content="Verifiable 3-Layer Zero-Leak Isolation & Zero-MITM SSL/TLS Enclave for AI Agents and Containers." />
+  <meta name="description" content="Lock AI agents inside a verifiable zero-leak Docker enclave. Air-gapped Docker internal:true isolation (Errno 101), Zero-MITM TLS ClientHello SNI verification, IDE pre-LLM secret kill switches, NTFS ACL hardening, and Splunk/ELK/Prometheus SIEM hooks." />
+  <meta name="keywords" content="Secret Guard, AI Agent Lock, AI agent security, prevent LLM secret leak, Docker internal true air-gap, Zero-MITM TLS SNI inspection, SNI spoofing defense, IDE PreToolUse hook, PreInvocation secret scanner, SIEM ECS CEF Prometheus, sovereign AI isolation" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Secret Guard Project" />
+  <link rel="canonical" href="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/" />
+  <meta property="og:title" content="Secret Guard · AI Agent Lock — Verifiable 3-Layer Zero-Leak Docker Enclave" />
+  <meta property="og:description" content="Prove zero secret leakage by architecture, not by promise. Air-gapped Docker internal:true enclave, Zero-MITM TLSv1.3 SNI lock, IDE pre-LLM kill switch, and enterprise SIEM hooks." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/" />
+  <meta property="og:site_name" content="Secret Guard · AI Agent Lock" />
+  <meta property="og:image" content="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Secret Guard AI Agent Lock — 3-Layer Zero-Leak Docker Enclave and Zero-MITM TLS Architecture" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Secret Guard · AI Agent Lock" />
+  <meta name="twitter:description" content="Air-gapped Docker internal:true enclave, Zero-MITM TLS SNI lock, IDE pre-LLM secret kill switch &amp; SIEM feeds." />
+  <meta name="twitter:image" content="https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Secret Guard · AI Agent Lock",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Docker, Linux, Windows",
+        "url": "https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/",
+        "codeRepository": "https://github.com/kangje168/Secret-Guard-AI-Agent-Lock",
+        "softwareVersion": "1.0",
+        "description": "Standalone 3-layer Docker security enclave and secret-leak prevention toolkit for AI agents and containers featuring kernel-enforced Docker internal:true air-gap, Zero-MITM RFC 5246/8446 TLS ClientHello SNI verification, IDE PreToolUse/PreInvocation hooks, and ECS/CEF/Prometheus SIEM telemetry.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Docker internal:true kernel air-gap with zero default internet gateway (Errno 101)",
+          "Zero-MITM TLS ClientHello SNI & ServerHello cipher inspection without fake proxy CAs",
+          "Mid-handshake TLS SNI-spoofing termination via TLS Fatal Alert 112",
+          "Plain-HTTP raw, Base64, and URL-encoded secret DLP with SHA-256-only audit trails",
+          "IDE PreToolUse file-read denial and PreInvocation transcript kill switch",
+          "Elastic ECS 8.11 NDJSON, ArcSight CEF 0, and Prometheus /metrics SIEM endpoints"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Secret Guard verify HTTPS traffic without MITM proxy certificates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Secret Guard peeks the cleartext RFC 5246/8446 TLS ClientHello record before dialing upstream to verify that the SNI hostname exactly matches the allowlisted CONNECT host, then relays untouched encrypted TLS bytes and observes the ServerHello TLS version and cipher suite. No local self-signed proxy CA is ever installed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Docker internal: true prevent AI containers from leaking data to external LLMs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Containers attached solely to secret-guard-isolated (Docker internal: true) receive no default internet route in Linux /proc/net/route. Any direct TCP attempt fails in the kernel with Errno 101 Network is unreachable, forcing all outbound traffic through secret-guard-egress:3128 where external AI domains return HTTP 403 Forbidden."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Secret Guard dashboard require mounting /var/run/docker.sock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Live Layer-2 red-team verification runs inside a dedicated air-gapped secret-guard-probe container on secret-guard-isolated, so neither the dashboard nor the egress proxy ever mounts the host Docker socket."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Splunk, Elastic ELK, QRadar, Sentinel, and Prometheus integrate with Secret Guard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "secret-guard-egress exposes loopback HTTP endpoints for Elastic Common Schema 8.11 NDJSON (/api/siem/ndjson), ArcSight CEF 0 (/api/siem/cef), and Prometheus metrics (/metrics), writes local siem-events.jsonl for Filebeat or Splunk Universal Forwarder, and supports opt-in push to Splunk HEC, ELK HTTP, and RFC 5424 Syslog."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1221'/%3E%3Cpath d='M16 4l10 4v7c0 6.2-4.3 11.4-10 13-5.7-1.6-10-6.8-10-13V8l10-4z' fill='none' stroke='%2338bdf8' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%2322c55e'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -483,7 +564,16 @@
             <span id="qsLabel">Quick Start · PowerShell / Bash</span>
             <button id="qsCopyBtn" class="btn-ghost btn-sm" type="button">Copy</button>
           </div>
-          <pre id="qsCode" class="code-box qs-code"></pre>
+          <pre id="qsCode" class="code-box qs-code"># 1. Clone and configure your approved upstream HTTPS endpoint
+git clone https://github.com/kangje168/Secret-Guard-AI-Agent-Lock.git
+cd Secret-Guard-AI-Agent-Lock
+cp .env.example .env
+
+# 2. Build and launch the air-gapped enclave (0 external pip dependencies)
+docker compose up -d --build
+
+# 3. Run the live 5-step red-team proof from inside secret-guard-probe
+.\scripts\Verify-SecretGuard.ps1</pre>
         </div>
       </div>
     </section>
@@ -492,28 +582,58 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="pill pill-amber" data-i18n="gov.tag">07 · HONEST GOVERNANCE</span>
-          <h2 data-i18n="gov.title">Transparent Scope &amp; Production Evolution</h2>
-          <p data-i18n="gov.sub">Real security engineering states clearly what a control proves — and where the next organizational boundary begins.</p>
+          <span class="pill pill-amber">07 · HONEST GOVERNANCE</span>
+          <h2>Transparent Scope &amp; Production Evolution</h2>
+          <p>Real security engineering states clearly what a control proves — and where the next organizational boundary begins.</p>
         </div>
 
         <div class="gov-grid">
           <div class="gov-card">
-            <h3 data-i18n="gov.c1t">Local Enclave → Production K8s</h3>
-            <p data-i18n="gov.c1d">Provides instant local proof-of-architecture. Production clusters map these exact patterns to Kubernetes NetworkPolicies, Service Mesh egress gateways, and KMS/Vault.</p>
+            <h3>Local Enclave → Production K8s</h3>
+            <p>Provides instant local proof-of-architecture. Production clusters map these exact patterns to Kubernetes NetworkPolicies, Service Mesh egress gateways, and KMS/Vault.</p>
           </div>
           <div class="gov-card">
-            <h3 data-i18n="gov.c2t">Human Copy-Paste Boundary</h3>
-            <p data-i18n="gov.c2d">Layer-1 hooks guard configured AI coding agents. Manual human copy-paste into external web browsers remains governed by corporate browser DLP (e.g., Zscaler / Purview).</p>
+            <h3>Human Copy-Paste Boundary</h3>
+            <p>Layer-1 hooks guard configured AI coding agents. Manual human copy-paste into external web browsers remains governed by corporate browser DLP (e.g., Zscaler / Purview).</p>
           </div>
           <div class="gov-card">
-            <h3 data-i18n="gov.c3t">Windows Kernel Event ID 4663</h3>
-            <p data-i18n="gov.c3d">Owner-only NTFS SID hardening works without Admin rights. Enabling OS-wide SACL file-read auditing requires IT Administrator elevation and is reported transparently.</p>
+            <h3>Windows Kernel Event ID 4663</h3>
+            <p>Owner-only NTFS SID hardening works without Admin rights. Enabling OS-wide SACL file-read auditing requires IT Administrator elevation and is reported transparently.</p>
           </div>
           <div class="gov-card">
-            <h3 data-i18n="gov.c4t">Zero Vendor Lock-In</h3>
-            <p data-i18n="gov.c4d">100% open Python standard library, standard ECS 8.11 / CEF / Prometheus schemas, and zero proprietary agents — inspect every line of code before running.</p>
+            <h3>Zero Vendor Lock-In</h3>
+            <p>100% open Python standard library, standard ECS 8.11 / CEF / Prometheus schemas, and zero proprietary agents — inspect every line of code before running.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL FAQ (SEO-Friendly Semantic Q&A) -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="pill pill-blue">08 · TECHNICAL FAQ</span>
+          <h2>Frequently Asked Security &amp; Architecture Questions</h2>
+          <p>Direct answers for security reviewers, platform engineers, and SOC teams evaluating Secret Guard.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does Secret Guard verify HTTPS traffic without MITM proxy certificates?</summary>
+            <p>Secret Guard peeks the cleartext RFC 5246/8446 TLS <code>ClientHello</code> record before dialing upstream to verify that the SNI hostname exactly matches the allowlisted <code>CONNECT</code> host, then relays untouched encrypted TLS bytes and observes the <code>ServerHello</code> TLS version and cipher suite. No local self-signed proxy CA is ever installed.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Docker <code>internal: true</code> prevent AI containers from leaking data to external LLMs?</summary>
+            <p>Containers attached solely to <code>secret-guard-isolated</code> (Docker <code>internal: true</code>) receive no default internet route in Linux <code>/proc/net/route</code>. Any direct TCP attempt fails in the kernel with <code>Errno 101 Network is unreachable</code>, forcing all outbound traffic through <code>secret-guard-egress:3128</code> where external AI domains return <code>HTTP 403 Forbidden</code>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the Secret Guard dashboard require mounting <code>/var/run/docker.sock</code>?</summary>
+            <p>No. Live Layer-2 red-team verification runs inside a dedicated air-gapped <code>secret-guard-probe</code> container on <code>secret-guard-isolated</code>, so neither the dashboard nor the egress proxy ever mounts the host Docker socket.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do Splunk, Elastic ELK, QRadar, Sentinel, and Prometheus integrate with Secret Guard?</summary>
+            <p><code>secret-guard-egress</code> exposes loopback HTTP endpoints for Elastic Common Schema 8.11 NDJSON (<code>/api/siem/ndjson</code>), ArcSight CEF 0 (<code>/api/siem/cef</code>), and Prometheus metrics (<code>/metrics</code>), writes local <code>data/siem-events.jsonl</code> for Filebeat or Splunk Universal Forwarder, and supports opt-in push to Splunk HEC, ELK HTTP, and RFC 5424 Syslog.</p>
+          </details>
         </div>
       </div>
     </section>

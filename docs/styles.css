@@ -720,6 +720,48 @@ code {
 .gov-card h3 { margin: 0 0 8px; font-size: 16px; color: #fff; }
 .gov-card p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
 
+/* ================= TECHNICAL FAQ ================= */
+.faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.16s ease;
+}
+.faq-item[open] { border-color: var(--border-strong); }
+.faq-item summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--cyan);
+}
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p {
+  margin: 12px 0 0;
+  font-size: 13.8px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
 /* ================= CTA BANNER & FOOTER ================= */
 .cta-banner {
   padding: 58px 0;

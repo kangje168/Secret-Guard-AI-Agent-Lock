@@ -26,7 +26,7 @@ jobs:
         run: |
           rm -rf /tmp/site-build
           mkdir -p /tmp/site-build
-          cp docs/index.html docs/styles.css docs/app.js docs/.nojekyll /tmp/site-build/
+          cp docs/index.html docs/styles.css docs/app.js docs/.nojekyll docs/robots.txt docs/sitemap.xml docs/og-card.png /tmp/site-build/
           cd /tmp/site-build
           git init -b gh-pages
           git config user.name "github-actions[bot]"
