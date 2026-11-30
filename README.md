@@ -2,7 +2,8 @@
 
 A self-contained, plug-and-play Docker security enclave and 3-layer secret-leak prevention toolkit for AI applications and coding agents.
 
-**Core principle:** *Prove zero-leak by architecture, not by promise* — zero MITM certificates, zero Docker socket mounts, zero plaintext secrets logged.
+- **Interactive Product Showcase & Attack Simulator:** https://kangje168.github.io/Secret-Guard-AI-Agent-Lock/
+- **Core principle:** *Prove zero-leak by architecture, not by promise* — zero MITM certificates, zero Docker socket mounts, zero plaintext secrets logged.
 
 ---
 
